@@ -76,7 +76,8 @@ try {
     if (!preg_match('/^[A-Za-z0-9_]{1,64}$/',$database)) throw new RuntimeException('Database name may contain only letters, numbers and underscores.');
     $user=ask('MySQL username','root'); $password=ask('MySQL password (blank if none)','',true);
     $apiPort=port('API port','8085',true); $webPort=port('Website port','8086',true);
-    if ($apiPort===$webPort) throw new RuntimeException('API and website ports must differ.');
+    $adminPort=port('Admin port','8087',true);
+    if (count(array_unique([$apiPort,$webPort,$adminPort]))!==3) throw new RuntimeException('API, website and admin ports must differ.');
     $handle=ask('Administrator handle','admin');
     if (!preg_match('/^[A-Za-z0-9_.]{3,30}$/',$handle)) throw new RuntimeException('Administrator handle must be 3–30 letters, numbers, dots or underscores.');
     $email=ask('Administrator email');
@@ -115,12 +116,13 @@ try {
     $parsed=Dotenv\Dotenv::parse(file_get_contents("$server/.env"));
     if (($parsed['DB_PASS']??null)!==$password) throw new RuntimeException('Database password did not survive configuration encoding.');
     if (!is_dir("$root/.run")) mkdir("$root/.run",0700,true);
-    privateFile("$root/.run/dev.env","API_PORT=$apiPort\nWEB_PORT=$webPort\nLAN_MODE=0\n");
+    privateFile("$root/.run/dev.env","API_PORT=$apiPort\nWEB_PORT=$webPort\nADMIN_PORT=$adminPort\nLAN_MODE=0\n");
     if (!is_dir("$server/storage/avatars")) mkdir("$server/storage/avatars",0755,true);
     say('Setup complete. Schema imported, administrator created, and local configuration saved.');
     say('No database import or manual API address editing is needed.');
-    say('Start API and website: bash scripts/dev.sh start');
+    say('Start API, website and admin: bash scripts/dev.sh start');
     say("Website: http://127.0.0.1:$webPort");
+    say("Admin: http://127.0.0.1:$adminPort/login.php");
     say("Sign in using the administrator email and the password you chose, or register a new account.");
     say('For a real phone: bash scripts/dev.sh restart --lan, then rebuild/run the iOS app in Debug.');
 } catch (Throwable $error) {

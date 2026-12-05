@@ -26,7 +26,7 @@ php scripts/install.php
 This is a CLI-only command, not a webpage. It prompts for:
 
 1. MySQL host, port, database name, username, and password.
-2. Unused API and website ports (defaults 8085 and 8086).
+2. Unused API, website and admin ports (defaults 8085, 8086 and 8087).
 3. An administrator handle, email, and password chosen by you (no fixed password).
 4. Whether to include synthetic community posts and comments.
 
@@ -64,7 +64,7 @@ and API is <http://127.0.0.1:8085/api/v1>. The installer saves your chosen ports
 `.run/dev.env`; explicit environment variables override those choices:
 
 ```sh
-API_PORT=9085 WEB_PORT=9086 bash scripts/dev.sh restart
+API_PORT=9085 WEB_PORT=9086 ADMIN_PORT=9087 bash scripts/dev.sh restart
 ```
 
 `stop` and `status` inspect saved server PIDs and do not need the previous ports.
@@ -76,15 +76,27 @@ PHP's API connection values `API_BASE` and `API_BASE_URL` are exported by `dev.s
 Web and iOS clients do not connect directly to MySQL. Database credentials belong
 only in the API `.env`, which must never be committed.
 
-The website and API are the two services started by `dev.sh`. The optional separate
-admin PHP UI can be started with its API address explicitly exported, for example:
+The API, website and admin UI are all started/stopped by `dev.sh`.
+Default ports are 8085, 8086 and 8087 respectively. The installer asks for all
+three and saves them in `.run/dev.env`. Existing installations without
+`ADMIN_PORT` use 8087; choose a free port when running multiple checkouts:
 
 ```sh
-API_BASE=http://127.0.0.1:8085 php -S 127.0.0.1:8087 -t clients/irvkit-web-php/admin
+ADMIN_PORT=8879 bash scripts/dev.sh restart --local
 ```
 
-This optional UI has its own port; keep the API running. There is no browser-based
-installer in the admin UI.
+API and website keep their saved ports. The new admin port is remembered too.
+All three ports must differ and be free. If you previously started admin manually,
+stop that terminal with Ctrl+C before using the same port in this script.
+The script does not stop unrelated processes occupying a port.
+
+Startup prints the website and `/login.php` admin addresses. Sign into admin
+with the administrator email/password chosen during installation. The admin
+receives the selected API address automatically and never connects to MySQL.
+`status`, `stop` and `restart` cover all three services; admin logs are in
+`logs/admin.log`. There is no browser installer. These are development servers.
+For isolated testing use a new checkout, a new database, three unused ports,
+and a private browser window (cookies are not isolated by port).
 
 ## Test registration/login
 

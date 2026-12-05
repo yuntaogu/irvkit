@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ==================================================
-# NovaKit Local Development Server
+# Irvkit Local Development Server
 # ==================================================
 #
 # Usage:
@@ -11,8 +11,8 @@
 #   bash scripts/dev.sh status
 #   bash scripts/dev.sh restart --lan   # Auto-detect IP for a real phone
 #   bash scripts/dev.sh restart --local # Return to simulator/local mode
-#   API_PORT=9085 WEB_PORT=9086 bash scripts/dev.sh restart
-#   HOST=192.168.1.20 API_PORT=9085 WEB_PORT=9086 bash scripts/dev.sh restart
+#   API_PORT=9085 WEB_PORT=9086 ADMIN_PORT=9087 bash scripts/dev.sh restart
+#   HOST=192.168.1.20 API_PORT=9085 WEB_PORT=9086 ADMIN_PORT=9087 bash scripts/dev.sh restart
 #   bash scripts/dev.sh config  # Generate iOS Debug configuration only
 #
 # ==================================================
@@ -23,6 +23,7 @@ set -e
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 API_DIR="$ROOT_DIR/irvkit-server"
 WEB_DIR="$ROOT_DIR/clients/irvkit-web-php"
+ADMIN_DIR="$WEB_DIR/admin"
 
 # Runtime directories
 LOG_DIR="$ROOT_DIR/logs"
@@ -40,9 +41,11 @@ read_setting() {
 }
 SAVED_API_PORT="$(read_setting API_PORT)"
 SAVED_WEB_PORT="$(read_setting WEB_PORT)"
+SAVED_ADMIN_PORT="$(read_setting ADMIN_PORT)"
 SAVED_LAN_MODE="$(read_setting LAN_MODE)"
 API_PORT="${API_PORT:-${SAVED_API_PORT:-8085}}"
 WEB_PORT="${WEB_PORT:-${SAVED_WEB_PORT:-8086}}"
+ADMIN_PORT="${ADMIN_PORT:-${SAVED_ADMIN_PORT:-8087}}"
 LAN_MODE="${LAN_MODE:-${SAVED_LAN_MODE:-0}}"
 case "$MODE_FLAG" in
     --lan) LAN_MODE=1 ;;
@@ -86,7 +89,7 @@ IOS_CONFIG="$ROOT_DIR/clients/irvkit-app-ios/Config/Development.local.xcconfig"
 
 validate_config() {
     local port
-    for port in "$API_PORT" "$WEB_PORT"; do
+    for port in "$API_PORT" "$WEB_PORT" "$ADMIN_PORT"; do
         if [[ ! "$port" =~ ^[0-9]{1,5}$ ]] ||
            ((10#$port < 1 || 10#$port > 65535)); then
             echo "[ERROR] Ports must be integers between 1 and 65535."
@@ -95,8 +98,9 @@ validate_config() {
     done
     API_PORT=$((10#$API_PORT))
     WEB_PORT=$((10#$WEB_PORT))
-    if [ "$API_PORT" = "$WEB_PORT" ]; then
-        echo "[ERROR] API_PORT and WEB_PORT must be different."
+    ADMIN_PORT=$((10#$ADMIN_PORT))
+    if [ "$API_PORT" = "$WEB_PORT" ] || [ "$API_PORT" = "$ADMIN_PORT" ] || [ "$WEB_PORT" = "$ADMIN_PORT" ]; then
+        echo "[ERROR] API_PORT, WEB_PORT and ADMIN_PORT must all be different."
         return 1
     fi
     local host
@@ -120,8 +124,8 @@ generate_ios_config() {
     echo "[OK] iOS Debug API: http://$CLIENT_HOST:$API_PORT/api/v1"
     echo "[INFO] Rebuild the iOS app in Xcode after changing this address."
     # Remember only non-secret port/mode choices, not a potentially stale LAN IP.
-    printf '# Local development settings. LAN_MODE: 0=local, 1=phone/LAN.\nAPI_PORT=%s\nWEB_PORT=%s\nLAN_MODE=%s\n' \
-        "$API_PORT" "$WEB_PORT" "$LAN_MODE" > "$RUN_DIR/dev.env"
+    printf '# Local development settings. LAN_MODE: 0=local, 1=phone/LAN.\nAPI_PORT=%s\nWEB_PORT=%s\nADMIN_PORT=%s\nLAN_MODE=%s\n' \
+        "$API_PORT" "$WEB_PORT" "$ADMIN_PORT" "$LAN_MODE" > "$RUN_DIR/dev.env"
     if [ "$LAN_MODE" = 1 ]; then
         echo "[INFO] Phone mode: connect phone and computer to the same network."
     fi
@@ -149,6 +153,7 @@ running_address() {
     kill -0 "$pid" 2>/dev/null || return 1
     dir="$API_DIR"
     [ "$name" != "web" ] || dir="$WEB_DIR"
+    [ "$name" != "admin" ] || dir="$ADMIN_DIR"
     if ! lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | grep -Fx "n$dir" >/dev/null; then
         echo "[ERROR] Saved $name PID does not belong to this checkout." >&2
         return 2
@@ -174,9 +179,9 @@ check_existing_config() {
     local name="$1" port="$2" address rc
     if address="$(running_address "$name")"; then
         if [ "$address" != "$HOST:$port" ] ||
-           { [ "$name" = "web" ] &&
-             { [ ! -f "$RUN_DIR/web.api-base" ] ||
-               [ "$(cat "$RUN_DIR/web.api-base")" != "http://$API_CONNECT_HOST:$API_PORT" ]; }; }; then
+           { { [ "$name" = "web" ] || [ "$name" = "admin" ]; } &&
+             { [ ! -f "$RUN_DIR/$name.api-base" ] ||
+               [ "$(cat "$RUN_DIR/$name.api-base")" != "http://$API_CONNECT_HOST:$API_PORT" ]; }; }; then
             echo "[ERROR] $name is running with a different configuration. Use restart."
             return 1
         fi
@@ -200,9 +205,11 @@ start_server() {
         return 0
     fi
 
-    if [ ! -f "$dir/public/index.php" ]; then
+    local document_root="public"
+    [ "$name" != "admin" ] || document_root="."
+    if [ ! -f "$dir/$document_root/index.php" ]; then
         echo "[ERROR] Entry point not found:"
-        echo "$dir/public/index.php"
+        echo "$dir/$document_root/index.php"
         return 1
     fi
 
@@ -218,15 +225,18 @@ start_server() {
         cd "$dir"
 
         # Keep the web client pointed at the API started by this script.
-        if [ "$name" = "web" ]; then
+        if [ "$name" = "web" ] || [ "$name" = "admin" ]; then
             export API_BASE_URL="http://$API_CONNECT_HOST:$API_PORT/api/v1"
             export API_BASE="http://$API_CONNECT_HOST:$API_PORT"
+            if [ "$name" = "admin" ]; then
+                export APP_BASE="http://$CLIENT_HOST:$port"
+            fi
         fi
 
         exec nohup php \
             -d expose_php=0 \
             -S "$HOST:$port" \
-            -t public
+            -t "$document_root"
     ) >> "$log_file" 2>&1 < /dev/null &
 
     local pid=$!
@@ -235,8 +245,8 @@ start_server() {
     # Wait for the server to start
     for ((i=0; i<10; i++)); do
         if is_running "$name" "$port"; then
-            if [ "$name" = "web" ]; then
-                printf '%s\n' "http://$API_CONNECT_HOST:$API_PORT" > "$RUN_DIR/web.api-base"
+            if [ "$name" = "web" ] || [ "$name" = "admin" ]; then
+                printf '%s\n' "http://$API_CONNECT_HOST:$API_PORT" > "$RUN_DIR/$name.api-base"
             fi
             echo "[OK] $name started: http://$HOST:$port"
             return 0
@@ -310,19 +320,33 @@ start_all() {
 
     check_existing_config api "$API_PORT"
     check_existing_config web "$WEB_PORT"
+    check_existing_config admin "$ADMIN_PORT"
+
+    # Check every port before starting any new process.
+    local service port
+    for service in api web admin; do
+        case "$service" in api) port="$API_PORT";; web) port="$WEB_PORT";; admin) port="$ADMIN_PORT";; esac
+        if ! is_running "$service" "$port" && lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
+            echo "[ERROR] Port $port is already in use ($service). Choose a different port."
+            return 1
+        fi
+    done
 
     start_server "api" "$API_DIR" "$API_PORT"
     start_server "web" "$WEB_DIR" "$WEB_PORT"
+    start_server "admin" "$ADMIN_DIR" "$ADMIN_PORT"
 
     echo ""
     generate_ios_config
     echo "API:     http://$CLIENT_HOST:$API_PORT"
     echo "Website: http://$CLIENT_HOST:$WEB_PORT"
+    echo "Admin:   http://$CLIENT_HOST:$ADMIN_PORT/login.php"
     echo "Logs:    $LOG_DIR"
 }
 
 # Stop all services
 stop_all() {
+    stop_server "admin" "$ADMIN_PORT"
     stop_server "web" "$WEB_PORT"
     stop_server "api" "$API_PORT"
 }
@@ -352,6 +376,7 @@ case "$ACTION" in
     status)
         server_status "api" "$API_PORT"
         server_status "web" "$WEB_PORT"
+        server_status "admin" "$ADMIN_PORT"
         ;;
 
     *)
