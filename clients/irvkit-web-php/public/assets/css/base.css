@@ -1,0 +1,377 @@
+/* =========================================================
+   NovaKit – Unified Stylesheet (compact spacing)
+   ========================================================= */
+
+/* ---------- Design tokens ---------- */
+:root{
+  --nk-bg:#f8fafc; --nk-fg:#0f172a; --nk-muted:#475569;
+  --nk-primary:#2563eb; --nk-ring:rgba(37,99,235,.35); --nk-card:#ffffff;
+
+  --bg:#f7f8fa; --fg:#1f2328; --muted:#66707a; --border:#e6e7e9;
+  --brand: var(--nk-primary); --brand-contrast:#fff; --danger:#b42318; --card:#ffffff;
+  --radius:12px; --space:16px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.03);
+  --font: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+
+  /* 布局节奏 */
+  --edge: clamp(20px, 7vw, 32px);
+  --section-gap: clamp(20px, 6vw, 32px);
+  --content-ch: 62ch;
+
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --nk-bg:#0b1220; --nk-fg:#e5e7eb; --nk-muted:#9aa4b2;
+    --nk-card:#0f172a; --nk-primary:#60a5fa;
+
+    --bg:#0b1220; --fg:#e5e7eb; --muted:#9aa4b2; --border:#1f2937;
+    --card:#0f172a; --brand:var(--nk-primary);
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Base / reset ---------- */
+*{ box-sizing:border-box; }
+html, body{ height:100%; max-width:100%; overflow-x:hidden; }
+body.nk-body{ margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--font); }
+a{ color:var(--brand); text-decoration:none; } a:hover{ text-decoration:underline; }
+img, video, svg, canvas{ max-width:100%; height:auto; }
+
+/* ---------- Containers & sections ---------- */
+/* 收紧主内容与顶部距离 */
+.nk-main{ padding-top: clamp(8px, 2vw, 18px); padding-bottom: var(--section-gap); }
+.nk-section{ margin-block: var(--section-gap); }
+
+/* ---------- Header & nav ---------- */
+.nk-header{ position:sticky; top:0; background:#fff; border-bottom:1px solid var(--border); z-index:40; }
+@media (prefers-color-scheme: dark){ .nk-header{ background:var(--card); } }
+/* 导航高度从 60px -> 56px，小屏 52px */
+.nk-header__inner{ display:flex; align-items:center; justify-content:space-between; height:56px; padding-left:var(--edge); padding-right:var(--edge); }
+@media (max-width:640px){ .nk-header__inner{ height:52px; } }
+.nk-brand{ font-weight:700; color:var(--fg); }
+.nk-nav__list{ display:flex; gap:14px; list-style:none; margin:0; padding:0; }
+.nk-nav__list a{ display:inline-block; padding:8px 10px; border-radius:8px; }
+.nk-nav__list a.danger{ color:var(--danger); }
+.nk-hamburger{ display:none; appearance:none; background:none; border:none; padding:8px; border-radius:8px; }
+.nk-hamburger span{ display:block; width:22px; height:2px; background:#333; margin:5px 0; transition:.2s; }
+@media (prefers-color-scheme: dark){ .nk-hamburger span{ background:#e5e7eb; } }
+@media (max-width:800px){ .nk-nav{ display:none; } .nk-hamburger{ display:block; } }
+
+/* Drawer */
+.nk-drawer[hidden]{ display:none; }
+.nk-drawer{ position:fixed; inset:0; z-index:50; }
+.nk-drawer__backdrop{ position:absolute; inset:0; background:rgba(0,0,0,.35); backdrop-filter:saturate(120%) blur(2px); z-index:1; }
+.nk-drawer__panel{
+  position:absolute; top:0; right:0; bottom:0;
+  width:min(88%,360px); background:#fff; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; padding:16px 14px; border-top-left-radius:var(--radius); z-index:2;
+}
+@media (prefers-color-scheme: dark){ .nk-drawer__panel{ background:var(--card); } }
+.nk-drawer__close{ align-self:flex-end; background:none; border:none; font-size:28px; line-height:1; padding:6px 8px; }
+.nk-drawer__list{ list-style:none; margin:8px 0 0; padding:0; }
+.nk-drawer__list a{ display:block; padding:10px 12px; border-radius:8px; }
+
+/* ---------- Hero ---------- */
+.nk-hero{
+  position:relative; overflow:hidden; background:var(--nk-bg);
+  /* 上下内边距收紧：原 56–96 → 32–64；下边也更紧 */
+  padding-top: clamp(32px, 4vw, 64px);
+  padding-bottom: clamp(20px, 4vw, 56px);
+}
+@media (max-width:420px){ .nk-hero{ padding-top:26px; } }
+
+.nk-hero-grid{
+  display:grid; gap:clamp(20px, 3vw, 40px);
+  grid-template-columns:1fr; align-items:start;
+}
+@media (min-width:880px){
+  .nk-hero-grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); }
+}
+
+/* 文案与徽章 */
+.nk-badge{
+  display:inline-block; font-size:.85rem; letter-spacing:.08em;
+  padding:.35rem .6rem; border:1px solid #94a3b8; border-radius:999px; color:#334155;
+  background:rgba(148,163,184,.12); margin-top:2px;
+}
+@media (prefers-color-scheme: dark){
+  .nk-badge{ color:#cbd5e1; border-color:#475569; background:rgba(71,85,105,.35); }
+}
+.nk-hero h1{
+  /* 标题顶边距从 .6rem 下调到 .2rem，减少“视觉空白” */
+  margin:.2rem 0 .4rem; color:var(--nk-fg); font-weight:750;
+  font-size:clamp(28px, 8vw, 56px); letter-spacing:-0.02em; line-height:1.06;
+}
+.nk-sub{
+  color:var(--nk-muted); font-size:clamp(16px, 2.1vw, 20px);
+  line-height:1.65; max-width:var(--content-ch);
+}
+
+/* 行动按钮 */
+.nk-actions{ display:flex; gap:12px; margin:18px 0 8px; flex-wrap:wrap; contain:paint; }
+.nk-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:.78rem 1.05rem; border-radius:14px; border:1px solid transparent;
+  text-decoration:none; font-weight:600;
+}
+.nk-btn--primary{ background:var(--nk-primary); color:#fff; box-shadow:0 6px 20px var(--nk-ring); }
+.nk-btn--primary:focus-visible{ outline:3px solid var(--nk-ring); outline-offset:2px; }
+.nk-btn--ghost{ background:transparent; border-color:#94a3b8; color:var(--nk-fg); }
+.nk-btn--secondary{ background:#f3f6ff; color:#1e40af; border-color:#c7d2fe; }
+.nk-btn--secondary:hover{ background:#eaf0ff; text-decoration:none; }
+.nk-btn--danger{ background:var(--danger); border-color:var(--danger); }
+@media (max-width:460px){ .nk-actions{ flex-direction:column; align-items:stretch; } .nk-btn{ width:100%; } }
+
+/* 要点列表 */
+/* ==== Feature points: unified checkmark style ==== */
+.nk-points {
+  display: grid;
+  gap: 10px 20px;
+  margin: 14px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 720px) {
+  .nk-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.nk-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--nk-fg);
+  line-height: 1.55;
+}
+
+/* 统一蓝色对勾图标 */
+.nk-points svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  stroke: var(--nk-primary);
+  stroke-width: 2;
+  fill: none;
+}
+
+/* 替换所有 path 为统一的对勾形状 */
+.nk-points svg path {
+  d: path("M3 9l4 4L15 5");
+}
+
+.nk-meta{ margin-top:8px; color:var(--nk-muted); font-size:.95rem; }
+.nk-meta a{ color:inherit; text-underline-offset:2px; }
+
+/* 右侧视觉卡片/代码块 */
+.nk-hero-visual{ display:flex; justify-content:center; }
+.nk-card{
+  width:min(560px, 90%); max-width:100%;
+  border-radius:16px; padding:14px 16px;
+  background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow);
+  margin-block:12px; margin-inline:0;
+}
+.nk-card pre{
+  margin:0; overflow:auto; white-space:pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* 装饰波浪 */
+/* .nk-wave{ position:absolute; left:0; bottom:00; width:100%; height:140px; display:block; } */
+/* .nk-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 140px;
+  display: block;
+  transform: translateY(60px); /* ✅ 向下移动 6px，可根据视觉微调 */
+} */
+@media (max-width:420px){ .nk-wave{ height:110px; } }
+@media (prefers-reduced-motion: reduce){ .nk-wave{ display:none; } }
+
+/* ---------- Typography helpers ---------- */
+.nk-h1{ font-size:28px; margin:24px 0 12px; }
+.nk-h2{ font-size:20px; margin:20px 0 10px; }
+.nk-muted{ color:var(--muted); }
+.nk-prose p, .nk-hero p, .nk-card p{ max-width:var(--content-ch); }
+.nk-hero p + .nk-actions{ margin-top:12px; }
+
+/* ---------- Grids / cards / forms ---------- */
+.nk-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:24px 0; }
+@media (max-width:900px){ .nk-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:600px){ .nk-grid{ grid-template-columns:1fr; } }
+
+.nk-form{ max-width:420px; }
+.nk-input{ width:100%; padding:10px; border:1px solid var(--border); border-radius:10px; margin-top:6px; margin-bottom:12px; }
+
+/* ---------- Footer ---------- */
+.nk-footer{ border-top:1px solid var(--border); padding:20px 0; margin-top:40px; }
+.nk-footer__inner{ display:flex; justify-content:center; color:var(--muted); font-size:14px; padding-left:var(--edge); padding-right:var(--edge); }
+
+/* ---------- Social feed (demo) ---------- */
+#feed{ max-width:1100px; margin-inline:auto; padding:0 20px; }
+.post{
+  margin:16px 0; padding:16px 18px; background:var(--card);
+  border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow);
+}
+.post + .post{ margin-top:20px; }
+.post__sep{ height:12px; }
+.ava{ width:40px; height:40px; border-radius:50%; flex:0 0 auto;
+      background:#e9eef6 center/60% no-repeat url('/assets/icons/avatar.svg'); }
+.ava img{ width:100%; height:100%; border-radius:50%; display:block; object-fit:cover; }
+.post__head{ display:flex; gap:12px; align-items:center; }
+.handle{ font-weight:700; }
+.time{ color:var(--muted); font-size:13px; }
+.post__actions{ display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.iconbtn{
+  display:inline-flex; align-items:center; gap:6px; padding:9px 12px;
+  border:1px solid var(--border); background:#fff; border-radius:12px; cursor:pointer;
+}
+@media (prefers-color-scheme: dark){ .iconbtn{ background:var(--card); } }
+.iconbtn:hover{ background:#f9fafb; }
+.iconbtn[aria-pressed="true"]{ border-color:#c6d4ff; background:#eef3ff; }
+.count{ color:var(--muted); font-size:13px; }
+.iconbtn .ico{ font-size:16px; line-height:1; }
+.iconbtn.share{ border-style:dashed; }
+
+/* ---------- Utilities ---------- */
+.nk-list{ list-style:none; padding:0; margin:0; }
+.nk-skeleton{ background:linear-gradient(90deg,#eee,#f6f6f6,#eee); background-size:200% 100%; animation:s 1.2s infinite; }
+@keyframes s{ 0%{ background-position:200% 0 } 100%{ background-position:-200% 0 } }
+
+/* ---------- Mobile readability tweaks ---------- */
+@media (max-width:640px){
+  .nk-card{ border-radius:18px; box-shadow:0 1px 4px rgba(16,24,40,.05); margin-left:4px; margin-right:4px; }
+}
+@media (max-width:520px){
+  .nk-h1{ font-size:26px; }
+  .nk-header__inner{ height:52px; }
+}
+
+/* 蓝色渐变按钮 */
+.nk-btn--github{
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.nk-btn--github svg{ width:18px; height:18px; fill:currentColor; }
+.nk-btn--github:hover{
+  opacity: .95;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37,99,235,0.35);
+  text-decoration: none;
+}
+
+/* === Footer wave sits right on the top border === */
+.nk-footer{
+  position: relative;
+  border-top: 1px solid var(--border);   /* 保留那条线 */
+  margin-top: 0;
+}
+
+.nk-footer__inner{
+  position: relative;
+  /* 给文字留出空间：与波浪高度一致，按需微调 */
+  padding-top: clamp(64px, 8vw, 110px);
+}
+
+/* 让波浪贴在 footer 顶部，轻压住那条线 */
+.nk-footer .nk-wave{
+  position: absolute;
+  left: 0;
+  top: -1px;                              /* 关键：-1px 盖住边线的锯齿缝 */
+  width: 100%;
+  height: clamp(60px, 8vw, 100px);        /* 波浪高度，可按喜好改 */
+  preserveAspectRatio: none;              /* 如果内联不了，就保持 HTML 里的属性 */
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 文字浮在波浪上方 */
+.nk-footer__inner > p{
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;                         /* 居中（与效果一致） */
+}
+
+/* 去掉 footer 顶部的灰线 */
+.nk-footer {
+  position: relative;
+  border-top: none !important;  /* ✅ 删除那条线 */
+  margin-top: 0;
+}
+
+/* Errors */
+.nk-error{ color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; padding:10px 12px; border-radius:8px; margin-top:12px; }
+.nk-error__title{font-weight:600;margin-bottom:6px}
+.nk-error__fields{margin:6px 0 0 16px}
+.nk-error__code{font-size:12px;opacity:.7;margin-top:4px}
+.nk-error:empty{ display:none; }
+
+
+.signin-tip .tip-card{
+  margin-top:12px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  box-shadow:0 1px 2px rgba(0,0,0,.03)
+}
+.signin-tip .tip-title{
+  font-weight:600;
+  font-size:16px;
+  margin-bottom:6px;
+  color:#111
+}
+.signin-tip .tip-text{
+  color:#4b5563;
+  line-height:1.6;
+  margin-bottom:10px
+}
+.signin-tip .tip-actions{
+  display:flex; gap:8px; flex-wrap:wrap
+}
+
+/* ===== Page width & unified card width ===== */
+:root{
+  --page-max: 1200px;      /* 整页最大宽度（可以调到 1280/1140 等） */
+  --page-pad: 24px;        /* 页面左右留白 */
+  --card-inset: 0px;       /* 卡片相对页面再缩一点点的话，比如设 8px/12px */
+}
+
+/* 页面主容器（确保有这个容器类；如果是 .page 或 .nk-container，用下面其一或都加） */
+.page,
+.nk-main,
+.nk-container {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+}
+
+/* 顶部登录提示卡：吃满页面宽度（仅保留很小的 inset，可调） */
+.signin-tip { display:flex; justify-content:center; }
+.signin-tip .tip-card{
+  width: calc(100% - var(--card-inset) * 2) !important;
+  max-width: none !important;       /* 取消之前的 800/1000 限制 */
+  margin: 0 auto 20px !important;
+}
+
+/* 帖子卡：与上面一致 */
+.feed{ display:flex; flex-direction:column; align-items:center; padding:0; margin:0; }
+.feed li{
+  width: calc(100% - var(--card-inset) * 2) !important;
+  max-width: none !important;
+  margin: 14px auto;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 3px 10px rgba(0,0,0,.05);
+}

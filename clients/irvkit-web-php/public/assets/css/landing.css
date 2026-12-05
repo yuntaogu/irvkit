@@ -1,0 +1,62 @@
+/* Irvkit homepage: shared slate-blue theme with the approved architecture visual. */
+body.nv-landing{--bg:#f5f8fc;--fg:#203651;--muted:#6b7e96;--brand:#496b8a;--card:#fff;background:#f5f8fc;color:#203651;font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color-scheme:light;display:block;height:auto}
+.nv-landing #main{display:block;width:100%;max-width:none;height:auto;min-height:0;padding:0;margin:0}
+.nv-landing .nk-footer{display:none}
+body.nk-body.nv-landing .nk-header{position:relative;top:auto;background:#f8fafc;border-bottom:1px solid #e5eaf0}
+.nv-landing .nk-header__inner{max-width:1280px;height:96px;padding-inline:40px;margin:auto}
+.nv-landing .nk-nav__list{display:flex;gap:14px;align-items:center;font-size:15px}
+body.nk-body.nv-landing .nk-nav__list a{font-weight:500;color:#686e78}
+body.nk-body.nv-landing .nk-nav__list a:hover{background:#e9eef3;color:#2b3d50}
+body.nk-body.nv-landing .nk-nav__list a[href='/']{background:#252b32;color:#fff}
+.nv-landing .nk-hamburger span{background:#344b63}
+.nv-landing .nk-drawer__panel{background:#f5f8fc}.nv-landing .nk-drawer__panel a{color:#344b63}.nv-landing .nk-drawer__close{color:#344b63}
+.iv-page{overflow:hidden}
+.iv-shell{width:calc(100% - 80px);max-width:1200px;margin-inline:auto}
+.iv-page h1,.iv-page h2{margin:0;color:#203651;font-weight:650;line-height:1.12;letter-spacing:-1.7px}
+.iv-page p{margin:0}
+.iv-page a{text-decoration:none;transition:color .15s,background .15s,border-color .15s}
+.iv-page a:focus-visible{outline:3px solid #9db4c4;outline-offset:5px;border-radius:4px}
+.iv-hero{position:relative;padding:58px 0 66px;background:#f5f8fc}
+.iv-hero-grid{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.35fr);gap:36px;align-items:center;min-height:475px}
+.iv-hero-copy{padding:0 0 8px;min-width:0}
+.iv-eyebrow{font-size:10px;line-height:1.6;letter-spacing:1.7px;font-weight:600;color:#3676b4;margin-bottom:27px!important}
+.iv-hero h1{font-size:52px;line-height:1.06;letter-spacing:-2.8px;color:#203651}
+.iv-hero h1 span{color:#7b9bb8}
+.iv-hero .iv-lead{font-size:17px;color:#6b7e96;line-height:1.9;margin:27px 0 31px;max-width:340px}
+.iv-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.iv-button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:46px;background:#496b8a;border:1px solid #496b8a;padding:12px 18px;color:#fff;font-size:13px;font-weight:550;line-height:1.5;border-radius:6px;box-shadow:none}
+body.nk-body.nv-landing .iv-button:not(.iv-button-outline){background:#496b8a;border-color:#496b8a;color:#fff;box-shadow:none}
+body.nk-body.nv-landing .iv-button:not(.iv-button-outline):hover{background:#365572;border-color:#365572;color:#fff}
+.iv-button-outline{background:transparent;border-color:#d6e3f0;color:#617a93;box-shadow:none}
+.iv-button-outline:hover{background:#eaf0f7;border-color:#b5c8db;color:#365572}
+.iv-architecture-art{position:relative;width:100%;margin:0;min-width:0}
+.iv-architecture-art picture,.iv-architecture-art img{display:block;width:100%;height:auto}
+.iv-architecture-art img{mix-blend-mode:normal;border-radius:14px}
+.iv-project-strip{background:#fff;border-block:1px solid #e5eaf0;padding:31px 0}
+.iv-project-strip-inner{display:flex;align-items:center;justify-content:center;gap:65px;min-height:60px}
+.iv-project-strip-label{font-size:10px;line-height:1.6;letter-spacing:1.6px;text-transform:uppercase;color:#9199a2;max-width:100px}
+.iv-project-name{display:block;min-width:205px;padding:1px 26px;text-align:center;border-left:1px solid #e5e9ee}
+.iv-project-name strong{display:block;font-size:27px;line-height:1.25;font-weight:600;letter-spacing:-.8px;color:#7c848d}
+.iv-project-name span{display:block;font-size:12px;line-height:1.5;color:#a0a7af;margin-top:7px}
+.iv-project-name:hover strong{color:#496b8a}
+.iv-contact{background:#f5f8fc;padding:48px 0;border-bottom:1px solid #e5eaf0}
+.iv-contact-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}
+.iv-contact h2{font-size:30px;font-weight:550;letter-spacing:-1px}
+.iv-contact p{font-size:14px;line-height:1.8;color:#72869d;margin-top:11px}
+.iv-contact .iv-button{background:#fff;border-color:#d6e3f0;color:#496b8a;min-width:190px;padding:13px 24px}
+.iv-contact .iv-button:hover{background:#eaf0f7;border-color:#b5c8db;color:#344b63}
+.iv-footer{padding-top:32px;padding-bottom:24px}
+.iv-footer-main{display:flex;justify-content:space-between;align-items:center;gap:30px;padding-bottom:26px}
+.iv-wordmark{display:block;font-size:26px;font-weight:700;color:#344b63}
+.iv-wordmark>span{display:block;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.7;margin-top:5px;color:#71849c}
+.iv-footer nav{display:flex;flex-wrap:wrap;gap:26px;font-size:15px;line-height:1.7}
+.iv-footer nav a{color:#71849c}.iv-footer nav a:hover{color:#496b8a}
+.iv-footer-bottom{border-top:1px solid #e1e9f2;display:flex;justify-content:space-between;gap:22px;padding-top:20px;font-size:13px;line-height:1.7;color:#7d8fa5}
+@media(min-width:1600px){.iv-shell{max-width:1360px}.iv-hero-grid{min-height:520px}.iv-hero h1{font-size:56px}.iv-hero{padding-top:65px;padding-bottom:80px}}
+@media(max-width:1100px){.iv-hero-grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.25fr);gap:22px;min-height:400px}.iv-hero{padding:48px 0}.iv-hero h1{font-size:48px;letter-spacing:-2px}.iv-hero .iv-lead{font-size:15px;margin:22px 0 25px}.iv-eyebrow{font-size:8px;letter-spacing:1.5px}.iv-button{font-size:12px;padding:11px 15px}}
+@media(max-width:800px){.iv-shell{width:calc(100% - 48px)}.nv-landing .nk-header__inner{height:78px;padding-inline:24px}.iv-hero-grid{grid-template-columns:1fr;gap:27px;min-height:0}.iv-hero{padding-top:38px;padding-bottom:40px}.iv-hero-copy{text-align:center}.iv-eyebrow{font-size:9px;margin-bottom:20px!important}.iv-hero h1{font-size:52px}.iv-hero .iv-lead{margin:19px auto 25px;font-size:16px}.iv-actions{justify-content:center}.iv-architecture-art{max-width:690px;margin:0 auto}.iv-project-strip-inner{gap:27px}.iv-project-name{min-width:165px;padding-inline:20px}.iv-project-name strong{font-size:25px}.iv-contact h2{font-size:27px}.iv-contact-inner{gap:24px}.iv-contact .iv-button{min-width:0}.iv-footer nav{gap:18px}}
+@media(max-width:540px){.iv-shell{width:calc(100% - 40px)}.iv-hero{padding-top:31px;padding-bottom:30px}.iv-hero-grid{gap:25px}.iv-hero h1{font-size:46px;letter-spacing:-1.8px}.iv-hero .iv-lead{font-size:15px;line-height:1.8;margin:17px auto 23px}.iv-actions{gap:10px}.iv-button{font-size:12px;min-height:44px;padding:11px 14px}.iv-architecture-art{width:calc(100% + 20px);max-width:none;margin-left:-10px}.iv-project-strip{padding:24px 0}.iv-project-strip-inner{display:grid;grid-template-columns:1fr 1fr;gap:18px 0;min-height:0}.iv-project-strip-label{grid-column:1/-1;max-width:none;text-align:center;font-size:9px}.iv-project-name{min-width:0;padding:0 10px}.iv-project-name:first-of-type{border-left:0}.iv-project-name strong{font-size:23px}.iv-project-name span{font-size:10px;margin-top:5px}.iv-contact{padding:31px 0}.iv-contact-inner{display:block;text-align:center}.iv-contact h2{font-size:28px}.iv-contact p{font-size:12px;margin-top:10px}.iv-contact .iv-button{margin-top:23px;min-width:200px}.iv-footer{padding-top:28px}.iv-footer-main{display:block;padding-bottom:23px}.iv-wordmark>span{font-size:13px}.iv-footer nav{margin-top:24px;gap:13px 22px;font-size:13px}.iv-footer-bottom{display:flex;align-items:flex-start;flex-direction:column;gap:6px;font-size:12px;padding-top:19px}}
+@media(prefers-reduced-motion:reduce){.iv-page a{transition:none}}
+
+/* Align hero, project strip and footer to the shared site grid at every breakpoint. */
+body.nv-landing .iv-shell{box-sizing:border-box;width:100%;max-width:var(--ir-shell-width);padding-inline:var(--ir-shell-gutter);margin-inline:auto}

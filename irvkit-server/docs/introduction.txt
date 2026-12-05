@@ -1,0 +1,12 @@
+	•	public/index.php：单一入口。加载依赖、创建 AppKernel、把请求交给路由处理。
+	•	src/AppKernel.php：项目的“小总管”。加载配置 → 建立数据库连接 → new 各种 Repository（仓储）→ new 各种 Service（服务）→ 交给 Router（路由）。
+	•	src/Http/Router.php：URL 到哪个控制器方法的“地图”。
+例如：POST /api/v1/posts → PostController::create()。
+	•	Controller（控制器）：读 HTTP 输入、调用某个 Service、统一返回 JSON。
+	•	Service（服务）：业务规则的地方。参数校验、权限判定、计数更新、调用多个仓储组合出结果。
+	•	Repository（仓储）：只做“怎么查库/写库”。一处 SQL 出现问题，不会影响控制器/服务层的代码。
+	•	Infra/DB/PdoFactory.php：创建 PDO 连接；默认把时区设置成 UTC，避免时间错乱。
+	•	Infra/Security/Jwt.php：签发和验证 JWT；Access Token 短效，Refresh Token 长效。
+	•	config/app.php：不敏感的 app 级配置（如分页大小、是否启用限流、搜索驱动）。
+	•	src/Infra/DB/Migrations/0001_base.sql：建表脚本（用户、帖子、评论、点赞、关注、分享日志、搜索审计）。
+	•	e2e/scripts/novasocial_smoke_test.sh：用 curl 跑一遍常用 API（自动注册/登录/发帖/关注/评论/点赞/…）。

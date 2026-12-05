@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>IrvkitAPIBaseURL</key>
+    <string>$(IRVKIT_API_BASE_URL)</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Connect to the Irvkit development server on your local network.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <!-- Debug only: the local development server uses HTTP, including LAN IPs. -->
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+    </dict>
+</dict>
+</plist>

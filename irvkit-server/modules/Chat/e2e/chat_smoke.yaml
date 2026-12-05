@@ -1,0 +1,12 @@
+# Chat module basic test
+config:
+  base_url: "http://localhost:8080"
+steps:
+  - name: ping
+    GET: "/api/v1/chat/ping"
+    expect:
+      status: 200
+  - name: hello
+    GET: "/api/v1/chat/hello"
+    expect:
+      status: 200

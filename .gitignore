@@ -1,0 +1,43 @@
+# Composer dependencies
+/vendor/
+
+# Logs & temp files
+/storage/
+*.log
+
+# IDE / editor
+.idea/
+.vscode/
+.DS_Store
+
+# Environment config
+.env
+config/local.php
+
+# OS
+Thumbs.db
+
+# Local development process state
+.run/
+
+# Private/runtime files anywhere in this multi-client repository
+**/vendor/
+**/storage/
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+**/config/local.php
+**/admin_credentials.txt
+**/Development.local.xcconfig
+**/xcuserdata/
+**/*.xcuserstate
+**/DerivedData/
+**/build/
+**/*.p8
+**/*.p12
+**/*.mobileprovision
+
+# Local export inspection artifacts (not needed in the public repository)
+/CONFIG-REVIEW.html
+/EXPORT-MANIFEST.json

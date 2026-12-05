@@ -1,0 +1,106 @@
+{
+  "assetCatalog" : "AppIcon.appiconset",
+  "brand" : "Irvkit",
+  "mark" : "IK",
+  "note" : "Xcode compiles device sizes from the three 1024px masters; exported sizes are reference\/reuse files, not additional app resources.",
+  "pixels" : [
+    20,
+    29,
+    40,
+    58,
+    60,
+    76,
+    80,
+    87,
+    120,
+    152,
+    167,
+    180,
+    1024
+  ],
+  "referenceSlots" : [
+    {
+      "device" : "iPhone",
+      "points" : "20",
+      "scales" : [
+        2,
+        3
+      ]
+    },
+    {
+      "device" : "iPhone",
+      "points" : "29",
+      "scales" : [
+        2,
+        3
+      ]
+    },
+    {
+      "device" : "iPhone",
+      "points" : "40",
+      "scales" : [
+        2,
+        3
+      ]
+    },
+    {
+      "device" : "iPhone",
+      "points" : "60",
+      "scales" : [
+        2,
+        3
+      ]
+    },
+    {
+      "device" : "iPad",
+      "points" : "20",
+      "scales" : [
+        1,
+        2
+      ]
+    },
+    {
+      "device" : "iPad",
+      "points" : "29",
+      "scales" : [
+        1,
+        2
+      ]
+    },
+    {
+      "device" : "iPad",
+      "points" : "40",
+      "scales" : [
+        1,
+        2
+      ]
+    },
+    {
+      "device" : "iPad",
+      "points" : "76",
+      "scales" : [
+        1,
+        2
+      ]
+    },
+    {
+      "device" : "iPad Pro",
+      "points" : "83.5",
+      "scales" : [
+        2
+      ]
+    },
+    {
+      "device" : "App Store",
+      "points" : "1024",
+      "scales" : [
+        1
+      ]
+    }
+  ],
+  "styles" : [
+    "default",
+    "dark",
+    "tinted"
+  ]
+}

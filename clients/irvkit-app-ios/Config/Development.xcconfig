@@ -1,0 +1,3 @@
+// Default for simulator development; scripts/dev.sh overrides it locally.
+IRVKIT_API_BASE_URL = http:/$()/127.0.0.1:8085/api/v1
+#include? "Development.local.xcconfig"

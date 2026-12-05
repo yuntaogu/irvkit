@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# SwiftPM / CocoaPods / Carthage（视情况）
+Packages/
+Pods/
+Carthage/
+
+# 隐私配置
+*.xcconfig
+*.key
+*.plist
+
+# Shared development configuration; generated address stays local.
+!Config/Development.xcconfig
+!Config/Debug-Info.plist
+Config/Development.local.xcconfig

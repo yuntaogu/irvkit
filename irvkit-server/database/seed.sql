@@ -1,0 +1,3 @@
+-- No fixed administrator password or local user data is distributed.
+-- scripts/install.php creates the administrator chosen by the person installing.
+-- Optional synthetic community content is defined in demo.php.

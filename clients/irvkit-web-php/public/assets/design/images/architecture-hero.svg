@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="620" viewBox="0 0 660 620" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Irvkit architecture</title><desc id="desc">iOS and PHP Web clients connect to a shared PHP API. Authentication, user profiles, social and custom modules run through services and repositories to MySQL and file storage.</desc>
+<defs>
+ <linearGradient id="panel" x1="75" y1="0" x2="600" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#f7f9ff"/></linearGradient>
+ <linearGradient id="core" x1="170" y1="224" x2="510" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#496b8a"/><stop offset="1" stop-color="#3b5672"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#e5edf5" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="9" stdDeviation="13" flood-color="#343f76" flood-opacity=".065"/></filter>
+ <filter id="coreShadow" x="-30%" y="-50%" width="160%" height="220%"><feDropShadow dx="0" dy="9" stdDeviation="12" flood-color="#496b8a" flood-opacity=".23"/></filter>
+ <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#d6dceb"/></pattern>
+</defs>
+<ellipse cx="325" cy="304" rx="315" ry="300" fill="url(#glow)"/>
+<rect x="18" y="25" width="624" height="568" rx="25" fill="url(#panel)" stroke="#e7eaf3" filter="url(#shadow)"/>
+<path d="M19 81H641" stroke="#e9ecf4"/>
+<circle cx="43" cy="53" r="4" fill="#dce0eb"/><circle cx="57" cy="53" r="4" fill="#dce0eb"/><circle cx="71" cy="53" r="4" fill="#dce0eb"/>
+<text x="330" y="57" fill="#8a92a7" font-size="11" text-anchor="middle" letter-spacing="2">IRVKIT / SYSTEM OVERVIEW</text>
+<rect x="39" y="99" width="582" height="471" fill="url(#dots)" opacity=".55"/>
+<g stroke="#c9cfe5" stroke-width="1.5"><path d="M194 194V213Q194 225 207 225H317Q330 225 330 238M466 194V213Q466 225 453 225H343Q330 225 330 238"/><path d="M330 305V337M114 337H546M114 337V355M258 337V355M402 337V355M546 337V355"/><path d="M114 426V452Q114 464 128 464H532Q546 464 546 452V426M258 426V464M402 426V464M330 464V490"/></g>
+<g fill="#9aafc7"><circle cx="330" cy="225" r="3"/><circle cx="330" cy="337" r="3"/><circle cx="330" cy="464" r="3"/></g>
+<g filter="url(#shadow)"><rect x="94" y="113" width="200" height="82" rx="14" fill="white" stroke="#e4e8f2"/><rect x="366" y="113" width="200" height="82" rx="14" fill="white" stroke="#e4e8f2"/></g>
+<rect x="109" y="131" width="45" height="45" rx="12" fill="#f5f7fa"/>
+<g stroke="#7e9aba" stroke-width="1.8"><rect x="123" y="140" width="17" height="27" rx="4"/><path d="M129 144H134M129 162H134"/></g>
+<rect x="381" y="131" width="45" height="45" rx="12" fill="#edf5ff"/>
+<g stroke="#6195c8" stroke-width="1.8"><rect x="391" y="141" width="25" height="21" rx="3"/><path d="M391 147H416M396 144H397M400 144H401M399 152L396 155L399 158M408 152L411 155L408 158"/></g>
+<g fill="#303a54" font-size="16" font-weight="700"><text x="166" y="149">iOS App</text><text x="438" y="149">Web App</text></g>
+<g fill="#939bad" font-size="11"><text x="166" y="169">SwiftUI · Native client</text><text x="438" y="169">PHP · BFF layer</text></g>
+<rect x="167" y="240" width="326" height="65" rx="15" fill="url(#core)" filter="url(#coreShadow)"/>
+<rect x="182" y="254" width="36" height="36" rx="9" fill="white" fill-opacity=".15"/>
+<g transform="translate(186 262) scale(.35)"><path fill="#fff" d="M0 0h13v56H0zM24 0h14v56H24zM38 28 64 0h17L53 28l28 28H64z"/><path fill="#a9c4dc" d="m38 16 12 12-12 12z"/></g>
+<text x="231" y="269" fill="white" font-weight="700" font-size="17">Irvkit API</text>
+<text x="231" y="287" fill="#dbe8f3" font-size="10.5">PHP · REST / JSON · JWT</text>
+<rect x="427" y="260" width="49" height="23" rx="11.5" fill="white" fill-opacity=".13"/>
+<circle cx="439" cy="272" r="3" fill="#bee9d7"/><text x="447" y="275" fill="white" font-size="8.5" letter-spacing=".7">CORE</text>
+<rect x="48" y="355" width="132" height="72" rx="12" fill="white" stroke="#e5e8f1"/><rect x="60" y="367" width="30" height="30" rx="9" fill="#f4f6f9"/><g transform="translate(75 381) scale(.67)" stroke="#7c98b8" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M-7-3V-7A7 7 0 0 1 7-7V-3M-9-3H9V11H-9Z M0 2V6"/></g><text x="99" y="386" fill="#424b64" font-size="13" font-weight="600">Auth</text><text x="60" y="414" fill="#969caf" font-size="9.5">JWT &amp; sessions</text><rect x="192" y="355" width="132" height="72" rx="12" fill="white" stroke="#e5e8f1"/><rect x="204" y="367" width="30" height="30" rx="9" fill="#edf5fb"/><g transform="translate(219 381) scale(.67)" stroke="#568bbb" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><circle cx="0" cy="-5" r="5"/><path d="M-9 11C-9 0 9 0 9 11"/></g><text x="243" y="386" fill="#424b64" font-size="13" font-weight="600">Users</text><text x="204" y="414" fill="#969caf" font-size="9.5">Profiles &amp; access</text><rect x="336" y="355" width="132" height="72" rx="12" fill="white" stroke="#e5e8f1"/><rect x="348" y="367" width="30" height="30" rx="9" fill="#fff7e8"/><g transform="translate(363 381) scale(.67)" stroke="#bd9751" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M-10-9H10V5H1L-6 11V5H-10Z M-5-4H5M-5 0H2"/></g><text x="387" y="386" fill="#424b64" font-size="13" font-weight="600">Social</text><text x="348" y="414" fill="#969caf" font-size="9.5">Feed &amp; interactions</text><rect x="480" y="355" width="132" height="72" rx="12" fill="white" stroke="#e5e8f1"/><rect x="492" y="367" width="30" height="30" rx="9" fill="#f3f5f8"/><g transform="translate(507 381) scale(.67)" stroke="#839cb7" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M-10-4H-4V-10H4V-4H10V4H4V10H-4V4H-10Z"/></g><text x="531" y="386" fill="#424b64" font-size="13" font-weight="600">Extend</text><text x="492" y="414" fill="#969caf" font-size="9.5">Custom modules</text><rect x="166" y="490" width="328" height="54" rx="12" fill="white" stroke="#e2e6f0"/>
+<g stroke="#92a2bc" stroke-width="1.5"><ellipse cx="191" cy="508" rx="8" ry="3"/><path d="M183 508V521C183 525 199 525 199 521V508M183 514C183 518 199 518 199 514"/></g>
+<text x="212" y="514" font-size="12" font-weight="600" fill="#4b5670">MySQL</text><text x="212" y="530" font-size="9" fill="#929bae">Repositories · PDO</text>
+<path d="M330 504V531" stroke="#e6e9f1"/>
+<g stroke="#92a2bc" stroke-width="1.5"><path d="M352 507H358L361 510H372V525H352Z"/></g>
+<text x="383" y="514" font-size="12" font-weight="600" fill="#4b5670">File storage</text><text x="383" y="530" font-size="9" fill="#929bae">Avatars &amp; uploads</text>
+<text x="330" y="572" text-anchor="middle" fill="#a0a7b7" font-size="9.5" letter-spacing="1.3">ONE BACKEND. CONNECTED EXPERIENCES.</text>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}</style>
+</svg>

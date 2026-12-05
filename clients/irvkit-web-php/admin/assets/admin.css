@@ -1,0 +1,111 @@
+:root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e5e7eb; --brand:#111827; --ok:#16a34a; --err:#dc2626; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto}
+a{color:inherit;text-decoration:none} a:hover{opacity:.85}
+.container{max-width:1000px;margin:24px auto;padding:0 16px}
+.topbar{display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:0}
+.brand{font-weight:700}
+.nav{display:flex;gap:12px;align-items:center}
+.nav .logout{display:inline}
+.nav button{border:1px solid var(--border);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+h1,h2{margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:16px 0}
+.grid{display:grid;gap:16px}
+.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+label{display:block;margin:.4rem 0 .2rem;color:var(--muted)}
+input,select{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:#fff}
+button.btn{border:none;background:#111827;color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}
+button.btn--danger{background:var(--err)}
+.alert{padding:10px 12px;border-radius:10px;margin:12px 0;font-size:14px}
+.alert.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.alert.err{background:#fef2f2;color:#7f1d1d;border:1px solid #fecaca}
+.footer{padding:24px 16px;color:var(--muted);text-align:center}
+.login-wrap{max-width:420px;margin:80px auto}
+.login-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px}
+.row{display:flex;gap:12px}
+table.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th,.table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
+.table th{background:#f9fafb;font-weight:600}
+.pagination{text-align:center;margin-top:16px}
+.pagination .page{display:inline-block;padding:6px 10px;margin:2px;border:1px solid var(--border);border-radius:6px;background:#fff}
+.pagination .page.current{background:#111827;color:#fff;border-color:#111827}
+.muted{color:#64748b}
+.pagination,.page{font-size:14px}
+.page{display:inline-block;padding:6px 10px;margin:2px;border:1px solid var(--border);border-radius:6px;background:#fff}
+.page.current{background:#111827;color:#fff;border-color:#111827}
+.page.disabled{opacity:.45;cursor:not-allowed}
+
+/* --- Admin toolbar --- */
+.toolbar {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:16px; padding:14px; background:#fff; border:1px solid var(--border);
+  border-radius:14px; flex-wrap:wrap;
+}
+.toolbar .left, .toolbar .right {display:flex; gap:16px; flex-wrap:wrap; align-items:flex-end}
+.field {display:flex; flex-direction:column; gap:6px; min-width:180px}
+.field.compact {min-width:120px}
+.field label {font-size:14px; color:var(--muted)}
+.field input[type="text"], .field select {
+  height:40px; padding:0 10px; border:1px solid var(--border); border-radius:10px;
+  background:#fff; min-width:180px;
+}
+.field.compact select {min-width:120px}
+.btn-primary {
+  height:40px; padding:0 14px; border:none; border-radius:10px; background:#111827; color:#fff; cursor:pointer;
+}
+.btn-primary:hover {opacity:.95}
+@media (max-width: 720px){
+  .toolbar {padding:12px}
+  .field {min-width:140px}
+  .field input[type="text"]{min-width:140px}
+}
+.btn{border:none;background:#111827;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.btn:hover{opacity:.96}
+h2{margin:0 0 8px}
+
+.pagination-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+  width: 100%;          /* ✅ 关键：让容器占满整行宽度 */
+  box-sizing: border-box;
+}
+/* Irvkit visual theme. Administrative actions and controls are unchanged. */
+:root{--bg:#fcfbf9;--text:#3b2d46;--muted:#a18aac;--border:#e9dfee;--brand:#7455b4;--card:#fff;--err:#b7475d;--ok:#60977a}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:14px;line-height:1.7}
+.container{max-width:1120px;margin:40px auto;padding:0 30px}
+.topbar{padding:22px max(30px,calc((100vw - 1060px)/2));background:#fcfbf9;border-bottom:1px solid #ece3f2;position:relative;gap:25px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.8px;color:#614273;white-space:nowrap}
+.brand>span{display:inline-flex;align-items:center;justify-content:center;width:29px;height:32px;background:#7455b4;border-radius:8px;color:#fff;font:600 23px Georgia,serif}
+.brand>small{font-size:8px;letter-spacing:1.5px;font-weight:500;color:#b39ac4;margin-left:8px}
+.nav{gap:18px;font-size:12px;color:#a084b0}.nav a.active{color:#7954a0;background:#eee6f6;padding:8px 12px;border-radius:6px}
+.nav button{border-color:#e8dced;font:inherit;color:#a184b1;background:#fff;padding:8px 13px;border-radius:7px}
+h1{font-size:34px;font-weight:650;letter-spacing:-1.3px;margin-bottom:25px}h2{font-size:19px;font-weight:600;letter-spacing:-.5px;margin-bottom:19px}
+.card,.login-card,.toolbar{border:1px solid #e7dbef;border-radius:12px;background:#fff;box-shadow:0 5px 18px #56216903;padding:25px;margin-bottom:24px}
+input,select,textarea{font:inherit;font-size:13px;line-height:1.6;color:#775788;background:#fff;border:1px solid #e3d4ec;border-radius:7px;padding:10px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#b093ca;box-shadow:0 0 0 3px #b093ca14}
+label{font-size:12px;color:#b092c0;margin:17px 0 8px}
+.btn,button.btn,.btn-primary{background:#7455b4;color:#fff;font-size:12px;border-radius:7px;padding:11px 18px;min-height:40px;box-shadow:none}
+.btn--danger,button.btn--danger{background:#b7475d}
+.login-wrap{max-width:430px;margin:65px auto 90px}.login-card{padding:32px}.login-wrap h1{font-size:30px}
+.table{border-spacing:0}.table th{background:#f6f0fa;color:#a386b5;font-size:10px;font-weight:600;letter-spacing:.7px;padding:14px 13px;text-transform:uppercase}
+.table td{border-color:#f1e8f7;padding:15px 13px;font-size:12px;color:#9272a4}.table tbody tr:hover{background:#fdf9ff}
+.pagination .page,.page{border-color:#e7d9f0;font-size:11px;border-radius:6px;padding:7px 12px;color:#b18ec8}
+.pagination .page.current,.page.current{background:#9b7dc2;border-color:#9b7dc2;color:#fff}
+.footer{font-size:11px;color:#b9a0c6;padding:35px 22px;border-top:1px solid #eee3f5;margin-top:50px}
+.alert{font-size:12px;border-radius:8px}.alert.err{background:#fcf1f4;color:#b66b80;border-color:#f0d5df}.alert.ok{background:#f1f8f4;color:#70a088;border-color:#d6e8dd}
+@media(max-width:700px){.topbar{padding:20px;flex-wrap:wrap;gap:18px}.brand{font-size:21px}.nav{gap:12px;flex-wrap:wrap}.container{padding:0 20px;margin-top:30px}h1{font-size:29px}.grid.cols-2{grid-template-columns:1fr}.card,.toolbar{padding:20px}.table{display:block;overflow-x:auto}.row{flex-wrap:wrap}.field,.field input[type='text'],.field select{min-width:0;max-width:100%}.login-wrap{margin:35px auto 60px}.login-card{padding:25px}}
+
+/* Availability is represented by native disabled controls or text without a URL. */
+.ir-unavailable[aria-disabled="true"]{color:#99a5b2!important;cursor:not-allowed;text-decoration:none!important;box-shadow:none;user-select:text}
+.ir-unavailable-badge{display:inline-block;font-size:10px!important;font-weight:400;line-height:1.6;letter-spacing:0;white-space:nowrap;color:#8c98a5!important;background:#e8edf2;border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+.ir-unavailable-control{border:0;min-width:0;padding:0;margin:0;width:100%}
+.ir-unavailable-control .nk-btn,.ir-unavailable-control .btn,.nk-btn[aria-disabled="true"],button[aria-disabled="true"]:disabled{background:#eef1f5!important;border-color:#dfe5ec!important;color:#99a5b2!important;opacity:1!important;cursor:not-allowed!important;box-shadow:none!important;transform:none!important}
+.ir-unavailable-note{font-size:12px;color:#8c98a5;margin:12px 0}
+.nk-nav__list .ir-unavailable,.nk-drawer__list .ir-unavailable{display:block;padding:10px 12px;font-size:13px}
+.nk-action.ir-unavailable{display:flex;width:100%}
+.nk-action.ir-unavailable:hover{background:#fff}
+.ir-profile-unavailable{font-size:inherit;line-height:inherit}
+.nk-check .ir-unavailable-badge{font-size:9px!important;padding:0 3px;margin-left:3px}
+
+.brand>.ir-admin-logo{display:block;width:143px;height:36px;max-width:none;object-fit:contain}.brand>small{margin-left:3px}
