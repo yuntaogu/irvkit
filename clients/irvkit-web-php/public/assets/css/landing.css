@@ -39,7 +39,7 @@ body.nk-body.nv-landing .iv-button:not(.iv-button-outline):hover{background:#365
 .iv-project-name strong{display:block;font-size:27px;line-height:1.25;font-weight:600;letter-spacing:-.8px;color:#7c848d}
 .iv-project-name span{display:block;font-size:12px;line-height:1.5;color:#a0a7af;margin-top:7px}
 .iv-project-name:hover strong{color:#496b8a}
-.iv-contact{background:#f5f8fc;padding:48px 0;border-bottom:1px solid #e5eaf0}
+.iv-contact{background:#f5f8fc;padding:48px 0}
 .iv-contact-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}
 .iv-contact h2{font-size:30px;font-weight:550;letter-spacing:-1px}
 .iv-contact p{font-size:14px;line-height:1.8;color:#72869d;margin-top:11px}
@@ -51,7 +51,7 @@ body.nk-body.nv-landing .iv-button:not(.iv-button-outline):hover{background:#365
 .iv-wordmark>span{display:block;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.7;margin-top:5px;color:#71849c}
 .iv-footer nav{display:flex;flex-wrap:wrap;gap:26px;font-size:15px;line-height:1.7}
 .iv-footer nav a{color:#71849c}.iv-footer nav a:hover{color:#496b8a}
-.iv-footer-bottom{border-top:1px solid #e1e9f2;display:flex;justify-content:space-between;gap:22px;padding-top:20px;font-size:13px;line-height:1.7;color:#7d8fa5}
+.iv-footer-bottom{border-top:0;display:flex;justify-content:space-between;gap:22px;padding-top:20px;font-size:13px;line-height:1.7;color:#7d8fa5}
 @media(min-width:1600px){.iv-shell{max-width:1360px}.iv-hero-grid{min-height:520px}.iv-hero h1{font-size:56px}.iv-hero{padding-top:65px;padding-bottom:80px}}
 @media(max-width:1100px){.iv-hero-grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.25fr);gap:22px;min-height:400px}.iv-hero{padding:48px 0}.iv-hero h1{font-size:48px;letter-spacing:-2px}.iv-hero .iv-lead{font-size:15px;margin:22px 0 25px}.iv-eyebrow{font-size:8px;letter-spacing:1.5px}.iv-button{font-size:12px;padding:11px 15px}}
 @media(max-width:800px){.iv-shell{width:calc(100% - 48px)}.nv-landing .nk-header__inner{height:78px;padding-inline:24px}.iv-hero-grid{grid-template-columns:1fr;gap:27px;min-height:0}.iv-hero{padding-top:38px;padding-bottom:40px}.iv-hero-copy{text-align:center}.iv-eyebrow{font-size:9px;margin-bottom:20px!important}.iv-hero h1{font-size:52px}.iv-hero .iv-lead{margin:19px auto 25px;font-size:16px}.iv-actions{justify-content:center}.iv-architecture-art{max-width:690px;margin:0 auto}.iv-project-strip-inner{gap:27px}.iv-project-name{min-width:165px;padding-inline:20px}.iv-project-name strong{font-size:25px}.iv-contact h2{font-size:27px}.iv-contact-inner{gap:24px}.iv-contact .iv-button{min-width:0}.iv-footer nav{gap:18px}}
@@ -60,3 +60,92 @@ body.nk-body.nv-landing .iv-button:not(.iv-button-outline):hover{background:#365
 
 /* Align hero, project strip and footer to the shared site grid at every breakpoint. */
 body.nv-landing .iv-shell{box-sizing:border-box;width:100%;max-width:var(--ir-shell-width);padding-inline:var(--ir-shell-gutter);margin-inline:auto}
+
+/* Homepage product overview: real web and iOS screenshots in unbranded devices. */
+.iv-product-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:42px;min-height:530px}
+.iv-product-grid .iv-hero-copy{padding:0}
+.iv-product-grid .iv-lead{margin:20px 0 22px;max-width:360px}
+.iv-feature-list{padding:0;margin:0 0 25px;list-style:none;display:grid;gap:14px}
+.iv-feature-list li{position:relative;padding-left:23px;line-height:1.6}
+.iv-feature-list li:before{content:'✓';position:absolute;left:0;top:0;font-size:14px;font-weight:600;color:#6889a4}
+.iv-feature-list strong{display:block;font-size:14px;font-weight:600;color:#344f69}
+.iv-feature-list span{display:block;font-size:12px;color:#71859a;margin-top:2px}
+.iv-device-showcase{position:relative;margin:0;min-width:0;padding:34px 56px 64px 0;align-self:center}
+.iv-laptop{position:relative;width:100%}
+.iv-laptop-screen{padding:10px 10px 12px;background:#293744;border:1px solid #425365;border-radius:14px 14px 5px 5px;box-shadow:0 20px 38px #20365112}
+.iv-browser-bar{height:21px;display:flex;align-items:center;gap:4px;background:#e5ebf2;padding:0 8px;border-radius:4px 4px 0 0;color:#77899c}
+.iv-browser-bar i{width:4px;height:4px;border-radius:50%;background:#a4b3c2}
+.iv-browser-bar span{font-size:6px;margin:auto}
+.iv-laptop-screen img{display:block;width:100%;height:auto;border-radius:0 0 2px 2px}
+.iv-laptop-base{position:relative;height:12px;width:108%;margin-left:-4%;background:linear-gradient(#c2ccd7,#8e9eaf);border-radius:1px 1px 50% 50%}
+.iv-laptop-base:before{content:'';display:block;width:17%;height:4px;margin:auto;background:#7e90a3;border-radius:0 0 5px 5px}
+.iv-phone{position:absolute;right:0;bottom:61px;width:27%;padding:6px;background:#293744;border:1px solid #4d5e6f;border-radius:24px;box-shadow:0 15px 30px #20365125}
+.iv-phone img{display:block;width:100%;height:auto;border-radius:18px}
+.iv-device-showcase figcaption{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:space-between;font-size:11px;line-height:1.5;color:#7a8fa3;padding:0 6px}
+@media(max-width:1100px){.iv-product-grid{gap:30px}.iv-device-showcase{padding-right:40px}.iv-phone{border-radius:19px;padding:4px}.iv-phone img{border-radius:15px}}
+@media(max-width:800px){.iv-product-grid{grid-template-columns:1fr;gap:24px}.iv-product-grid .iv-hero-copy{text-align:center}.iv-product-grid .iv-lead{margin:18px auto 24px}.iv-feature-list{grid-template-columns:repeat(2,minmax(0,1fr));text-align:left;max-width:520px;margin:0 auto 25px;gap:18px 24px}.iv-device-showcase{width:100%;max-width:650px;margin:auto;padding-top:16px;padding-right:60px}.iv-phone{border-radius:24px;padding:6px}.iv-phone img{border-radius:18px}}
+@media(max-width:540px){.iv-feature-list{grid-template-columns:1fr;max-width:310px;gap:12px}.iv-feature-list strong{font-size:13px}.iv-feature-list span{font-size:12px}.iv-device-showcase{padding-right:35px;padding-bottom:52px}.iv-laptop-screen{padding:6px;border-radius:9px 9px 3px 3px}.iv-browser-bar{height:14px;padding-inline:4px}.iv-browser-bar span{font-size:4px}.iv-laptop-base{height:8px}.iv-phone{width:29%;padding:3px;border-radius:14px;bottom:51px}.iv-phone img{border-radius:10px}.iv-device-showcase figcaption{font-size:10px;bottom:17px}}
+/* Keep a landscape computer screen while preserving the source screenshot. */
+.iv-laptop-screen{aspect-ratio:16/10;overflow:hidden;display:flex;flex-direction:column}
+.iv-browser-bar{flex-shrink:0}
+.iv-laptop-screen img{flex:1;min-height:0;object-fit:cover;object-position:top;width:100%;height:0}
+
+/* A single shared API band, with open client and storage layers. */
+.iv-tech{padding:64px 0;background:#f5f8fc}
+.iv-tech-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);align-items:center;gap:70px}
+.iv-tech .iv-tech-label{font-size:10px;letter-spacing:1.5px;font-weight:600;color:#6b879f;margin-bottom:20px}
+.iv-tech h2{font-size:34px;line-height:1.2;letter-spacing:-1px}
+.iv-tech-intro>p:not(.iv-tech-label){font-size:14px;line-height:1.9;color:#71859a;max-width:330px;margin-top:20px}
+.iv-tech-intro>a{display:inline-flex;gap:22px;color:#496b8a;font-size:13px;margin-top:22px;font-weight:550}
+.iv-tech-diagram{min-width:0;text-align:center}
+.iv-tech-clients{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-inline:30px}
+.iv-tech-clients strong{display:block;font-size:24px;font-weight:600;line-height:1.4;color:#344f69}
+.iv-tech-clients span{display:block;font-size:12px;color:#7b90a4;margin-top:5px}
+.iv-tech-connector{position:relative;height:62px;margin:12px 25% 0;border:1px solid #b5c6d5;border-top:0;border-radius:0 0 12px 12px}
+.iv-tech-connector:after{content:'';position:absolute;left:50%;top:100%;height:19px;border-left:1px solid #b5c6d5}
+.iv-tech-connector>span{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);padding:0 12px;white-space:nowrap;background:#f5f8fc;font-size:10px;color:#8296a9}
+.iv-tech-api{margin-top:19px;padding:22px 16px;background:#496b8a;color:#fff;border-radius:8px}
+.iv-tech-api strong{font-size:22px;font-weight:600}.iv-tech-api p{font-size:12px;color:#e0e9f0;margin-top:8px}
+.iv-page .iv-tech-layers{font-size:12px;color:#7b90a4;line-height:1.8;padding:17px 0}.iv-tech-layers span{padding:0 10px;color:#a1b3c3}
+.iv-tech-storage{display:flex;justify-content:center;gap:50px;border-top:1px solid #dce5ee;padding-top:18px;font-size:15px;color:#496b8a}
+body.nk-body .nk-brand>svg.ir-brand-logo{display:block;width:159px;height:40px;flex-shrink:0}
+@media(max-width:800px){.iv-tech-grid{grid-template-columns:1fr;gap:34px}.iv-tech{padding:40px 0}.iv-tech h2{font-size:29px}.iv-tech-intro>p:not(.iv-tech-label){max-width:480px}.iv-tech-diagram{max-width:580px;width:100%;margin:auto}}
+@media(max-width:540px){.iv-tech-clients{padding-inline:10px;gap:24px}.iv-tech-clients strong{font-size:21px}.iv-tech-api p{font-size:10px}.iv-page .iv-tech-layers{font-size:10px}.iv-tech-layers span{padding-inline:5px}.iv-tech-storage{font-size:13px;gap:35px}body.nk-body .nk-brand>svg.ir-brand-logo{width:139px;height:35px}}
+
+/* Compact architecture proportions and readable layer labels. */
+.iv-tech-diagram{width:100%;max-width:510px;justify-self:center}
+.iv-tech-clients{gap:28px;padding-inline:16px}
+.iv-tech-clients strong{font-size:27px}
+.iv-tech-clients span{font-size:14px;margin-top:4px}
+.iv-tech-connector{height:34px;margin-top:10px}
+.iv-tech-connector>span{font-size:12px}
+.iv-tech-api{max-width:440px;margin:19px auto 0;padding:15px 14px;border-radius:7px}
+.iv-tech-api strong{font-size:25px}
+.iv-tech-api p{font-size:14px;line-height:1.7;margin-top:5px}
+.iv-page .iv-tech-layers{font-size:14px;padding:15px 0;line-height:1.7}
+.iv-tech-layers span{padding-inline:7px}
+.iv-tech-storage{max-width:440px;margin-inline:auto;font-size:17px;padding-top:14px;gap:38px}
+@media(max-width:540px){.iv-tech-clients strong{font-size:23px}.iv-tech-clients span{font-size:13px}.iv-tech-api strong{font-size:23px}.iv-tech-api p{font-size:12px}.iv-page .iv-tech-layers{font-size:12px}.iv-tech-layers span{padding-inline:4px}.iv-tech-storage{font-size:15px}.iv-tech-connector{height:28px}}
+
+/* Separate the overview and architecture without oversized empty bands. */
+.iv-hero{padding-bottom:28px}
+.iv-product-grid{min-height:0}
+.iv-tech{padding:36px 0;background:#eaf0f6}
+.iv-tech-connector>span{background:#eaf0f6}
+@media(min-width:1600px){.iv-hero{padding-bottom:32px}.iv-product-grid{min-height:0}}
+@media(max-width:800px){.iv-hero{padding-bottom:12px}.iv-tech{padding:30px 0}.iv-tech-grid{gap:26px}}
+
+/* Keep implementation layers inside the backend and connect both storage nodes. */
+.iv-page .iv-tech-api .iv-tech-layers{font-size:12px;line-height:1.7;color:#d2dfeb;border-top:1px solid #ffffff25;margin-top:13px;padding:11px 0 0}
+.iv-tech-api .iv-tech-layers span{color:#adc3d5;padding-inline:6px}
+.iv-tech-storage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px;border:0;padding-top:39px;max-width:440px}
+.iv-tech-storage:before{content:'';position:absolute;top:0;left:50%;height:19px;border-left:1px solid #91a9be}
+.iv-tech-storage:after{content:'';position:absolute;top:19px;left:25%;right:25%;height:19px;border:1px solid #91a9be;border-bottom:0;border-radius:6px 6px 0 0}
+.iv-tech-storage>span{position:relative;display:block;padding:9px 8px;background:#f5f8fc;border:1px solid #c5d3df;border-radius:6px;font-size:15px;line-height:1.5;color:#496b8a}
+@media(max-width:540px){.iv-page .iv-tech-api .iv-tech-layers{font-size:11px}.iv-tech-api .iv-tech-layers span{padding-inline:3px}.iv-tech-storage{gap:18px}.iv-tech-storage>span{font-size:14px}}
+
+/* Place the protocol annotation beside the stem, without interrupting the line. */
+.iv-tech-connector>span{left:calc(50% + 12px);bottom:-20px;transform:none;background:transparent;padding:0;font-size:11px;line-height:18px;text-align:left}
+
+/* Highlight the architecture's extension point. */
+.iv-tech-api p .iv-tech-custom{display:inline-block;padding:2px 8px;margin-left:3px;border-radius:4px;background:#ffd166;color:#342409;font-size:inherit;font-weight:750;line-height:1.6;vertical-align:baseline}

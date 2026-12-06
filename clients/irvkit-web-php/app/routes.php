@@ -25,10 +25,14 @@ if ($reqPath === '' || $reqPath === '/index.php' || $reqPath === '/public') {
 
 /** 路由表（核心页） */
 $ROUTES = [
+    '/robots.txt' => fn() => require __DIR__ . '/../public/seo/robots.php',
+    '/sitemap.xml' => fn() => require __DIR__ . '/../public/seo/sitemap.xml.php',
     '/'         => fn() => require __DIR__ . '/Views/home.php',
     '/login'    => fn() => require __DIR__ . '/Views/login.php',
     '/register' => fn() => require __DIR__ . '/Views/register.php',
     '/me'       => fn() => require __DIR__ . '/Views/me.php',
+    '/download' => fn() => require __DIR__ . '/Views/download.php',
+    '/services' => fn() => require __DIR__ . '/Views/services.php',
     '/contact'     => fn() => require __DIR__ . '/Views/contact.php',
     '/edit_profile' => fn() => require __DIR__ . '/Views/edit_profile.php',
     '/change_password' => fn() => require __DIR__ . '/Views/change_password.php',

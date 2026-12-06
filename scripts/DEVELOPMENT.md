@@ -275,3 +275,23 @@ Registration's legal agreement uses a checkbox and naturally wrapping text links
 Google/Apple/GitHub registration buttons are disabled and marked Coming soon;
 they do not open the unimplemented provider URLs. Email registration validation,
 submission, legal sheets and password-reset requests are unchanged.
+
+
+## Website SEO
+
+Set `SITE_URL` in the web PHP process environment to the public website origin
+(for example `https://irvkit.com` for the official site). The web client does not
+load this value from `.env` automatically. Other deployments should use their own
+domain. Set this explicitly behind a reverse proxy so canonical links keep HTTPS.
+Without it, URLs use the request host and protocol; loopback hosts are marked
+`noindex` and disallowed by robots.txt.
+
+`/robots.txt` and `/sitemap.xml` are served through the web front controller.
+Configure production Apache/Nginx to forward missing files to `public/index.php`,
+as with `/download` and `/services`. The sitemap contains only the four public
+marketing pages. Account and community pages use `noindex`; authentication and
+API behavior is unchanged. The old `/seo/sitemap.xml.php` endpoint remains valid.
+
+After deployment, check canonical URLs and share image URLs on the public domain,
+then submit `/sitemap.xml` in Google Search Console. Search Console verification
+and sitemap submission require access to the website owner's account.

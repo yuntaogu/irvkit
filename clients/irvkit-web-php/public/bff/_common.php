@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../../app/Support/error_handler.php';
+
 /**
  * ===== 配置 =====
  */

@@ -61,6 +61,16 @@ function configurationFile(string $relative): bool {
         'scripts/dev.sh','scripts/install.php',
     ],true);
 }
+/** Red means review before use, not that a clean placeholder is a leaked secret. */
+function configurationNeedsAttention(string $line): bool {
+    return (bool) preg_match('/^\s*(?:DB_[A-Z0-9_]+|JWT_SECRET|DEV_GATE_KEY|DEV_GATE_ENABLED|API_BASE(?:_URL)?|IRVKIT_API_BASE_URL|APP_BASE|APP_URL|APP_ENV|APP_DEBUG|LOG_LEVEL|CORS_ALLOWED_ORIGINS)\s*=/',$line);
+}
+function configurationHtml(string $content): string {
+    return implode("\n",array_map(static function(string $line): string {
+        $safe=htmlspecialchars($line,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+        return configurationNeedsAttention($line)?'<span class="attention">'.$safe.'</span>':$safe;
+    },explode("\n",$content)));
+}
 function exportManifest(string $directory): void {
     $entries=[];
     $iterator=new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory,FilesystemIterator::SKIP_DOTS));
@@ -104,27 +114,42 @@ function reviewConfiguration(string $directory, array $secrets, string $displayD
         $hash=hash('sha256',$bytes);
         $candidates[$relative]=['content'=>$bytes,'sha256'=>$hash,'changed'=>!isset($manifest['files'][$relative]) || $manifest['files'][$relative]['sha256']!==$hash];
     }
+    // Keep the safety checks above broad, but display only connection/credential templates.
+    $keyFiles = [
+        'irvkit-server/.env.example',
+        'clients/irvkit-web-php/.env.example',
+        'clients/irvkit-web-php/admin/.env.example',
+        'clients/irvkit-app-ios/Config/Development.xcconfig',
+    ];
+    $candidates = array_intersect_key($candidates, array_flip($keyFiles));
     ksort($candidates,SORT_STRING);
     $escape=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $count=count($candidates);
-    $html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Irvkit configuration review</title>';
-    $html.='<style>body{font:15px/1.6 system-ui,sans-serif;margin:0;background:#f5f8fc;color:#203651}main{max-width:1100px;margin:auto;padding:32px 24px}h1{margin:0 0 12px}input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd8e6;border-radius:8px;margin:18px 0}details{background:white;border:1px solid #dfe8f3;border-radius:8px;margin:12px 0}summary{cursor:pointer;padding:14px;overflow-wrap:anywhere;font-weight:600}pre{border-top:1px solid #e6edf5;margin:0;padding:16px;overflow:auto;font:12px/1.6 ui-monospace,monospace}.muted{color:#6b7e96}.changed{color:#a63a4b}button{padding:8px 14px;cursor:pointer;margin-right:8px}small{display:block;padding:0 14px 12px;overflow-wrap:anywhere}</style><main>';
-    $html.='<h1>Irvkit · Configuration review</h1><div class="muted">'.$count.' files · Exported source only · PHP/config files are displayed as text, never executed.</div><p>'.$escape($displayDirectory).'</p>';
-    $html.='<p>Live credentials, generated local device addresses, uploaded files and database rows are excluded. Database installation uses schema.sql and optional synthetic demo.php. Review templates, API defaults, application IDs and signing configuration before publishing.</p>';
+    $html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Irvkit key configuration review</title>';
+    $html.='<style>body{font:15px/1.6 system-ui,sans-serif;margin:0;background:#f5f8fc;color:#203651}main{max-width:1100px;margin:auto;padding:32px 24px}h1{margin:0 0 12px}input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd8e6;border-radius:8px;margin:18px 0}details{background:white;border:1px solid #dfe8f3;border-radius:8px;margin:12px 0}summary{cursor:pointer;padding:14px;overflow-wrap:anywhere;font-weight:600}pre{border-top:1px solid #e6edf5;margin:0;padding:16px;overflow:auto;font:12px/1.6 ui-monospace,monospace}.muted{color:#6b7e96}.changed,.attention{color:#b42332}.attention{font-weight:600}button{padding:8px 14px;cursor:pointer;margin-right:8px}small{display:block;padding:0 14px 12px;overflow-wrap:anywhere}</style><main>';
+    $html.='<h1>Irvkit · Key configuration review</h1><div class="muted">'.$count.' key files · Database, password/key placeholders, and API addresses only.</div><p>'.$escape($displayDirectory).'</p>';
+    $html.='<p>Live credentials, generated local device addresses, uploaded files and database rows are excluded. Database installation uses schema.sql and optional synthetic demo.php. Check DB_DSN, DB_USER, DB_PASS, JWT_SECRET, DEV_GATE_KEY and client API addresses. Empty secrets or explicit placeholders are expected; each installer creates its own private values. Routes, source code, Xcode metadata and dependency lockfiles are not displayed.</p>';
+    $html.='<p class="attention">Red = check before use: database credentials, secrets, server addresses and development settings. Empty secrets and placeholders are expected in a clean export.</p>';
     $html.='<input id="filter" aria-label="Filter configuration files" placeholder="Filter by path or content…"><button id="expand">Expand visible files</button><button id="collapse">Collapse all</button>';
     foreach ($candidates as $path=>$item) {
-        $html.='<details><summary>'.$escape($path).($item['changed']?' <span class="changed">(changed since export)</span>':'').'</summary><small class="muted">SHA-256 '.$item['sha256'].'</small><pre>'.$escape($item['content']).'</pre></details>';
+        $html.='<details><summary>'.$escape($path).($item['changed']?' <span class="changed">(changed since export)</span>':'').'</summary><small class="muted">SHA-256 '.$item['sha256'].'</small><pre>'.configurationHtml($item['content']).'</pre></details>';
     }
     $html.='<script>const files=[...document.querySelectorAll("details")];document.querySelector("#filter").addEventListener("input",e=>{const q=e.target.value.toLowerCase();files.forEach(f=>f.hidden=!f.textContent.toLowerCase().includes(q))});document.querySelector("#expand").onclick=()=>files.filter(f=>!f.hidden).forEach(f=>f.open=true);document.querySelector("#collapse").onclick=()=>files.forEach(f=>f.open=false);</script></main></html>';
     file_put_contents($directory.'/CONFIG-REVIEW.html',$html);
     return $candidates;
 }
 function displayConfiguration(array $files, string $directory): void {
-    echo "\n=== EXPORTED CONFIGURATION REVIEW (".count($files)." files) ===\n";
+    echo "\n=== KEY CONFIGURATION REVIEW (".count($files)." files) ===\n";
+    $color=getenv('FORCE_COLOR')==='1' || (getenv('NO_COLOR')===false && function_exists('stream_isatty') && stream_isatty(STDOUT));
+    $notice='CHECK: database credentials, secrets, server addresses and development settings. Empty secrets/placeholders are expected.';
+    echo ($color?"\033[31m".$notice."\033[0m":$notice)."\n";
     foreach ($files as $path=>$item) {
         echo "\n--- ".$path.($item['changed']?' [changed since export]':'')." ---\n";
         // Remove terminal control sequences from text display; HTML output is escaped separately.
-        echo preg_replace('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/','',$item['content'])."\n";
+        $content=preg_replace('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/','',$item['content']);
+        foreach (explode("\n",$content) as $line) {
+            echo ($color && configurationNeedsAttention($line)?"\033[31m".$line."\033[0m":$line)."\n";
+        }
     }
     echo "\nBrowser review: $directory/CONFIG-REVIEW.html\n";
     echo "Inventory/checksums: $directory/EXPORT-MANIFEST.json\n";
@@ -134,15 +159,17 @@ $stage=null;
 try {
     $root=realpath(dirname(__DIR__));
     if (($argv[1]??'')==='--help' || count($argv)<2) {
-        echo "Export + show configurations: php scripts/export-clean.php /absolute/path/to/new-export\n";
+        echo "Export + show key configuration templates: php scripts/export-clean.php /absolute/path/to/new-export\n";
         echo "Review an existing clean export: php scripts/export-clean.php --review /absolute/path/to/export\n";
         echo "Maintainer-only. Export never overwrites a destination or changes the source/database.\n";
         exit(count($argv)>=2?0:1);
     }
     if ($argv[1]==='--review') {
         if (count($argv)!==3) throw new RuntimeException('Usage: php scripts/export-clean.php --review /absolute/path/to/export');
+        if (!file_exists($argv[2])) throw new RuntimeException('Review directory does not exist: '.$argv[2].'. Run an export first, or select an existing clean export directory.');
         $directory=realpath($argv[2]);
-        if ($directory===false || !is_dir($directory) || str_starts_with($directory,$root.'/') || str_starts_with($root,$directory.'/')) throw new RuntimeException('Review must target a clean exported directory outside the working project.');
+        if ($directory===false || !is_dir($directory)) throw new RuntimeException('Review path must be a directory, not a file.');
+        if (str_starts_with($directory,$root.'/') || str_starts_with($root,$directory.'/')) throw new RuntimeException('Review must target an exported copy outside the working project.');
         $files=reviewConfiguration($directory,knownLocalSecrets($root),$directory);
         displayConfiguration($files,$directory);
         exit(0);

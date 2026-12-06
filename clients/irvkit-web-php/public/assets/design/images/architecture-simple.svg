@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" fill="none">
+<rect width="840" height="560" rx="18" fill="#263B4A"/>
+<g stroke="#7898AE" stroke-width="1.5">
+<rect x="102" y="48" width="278" height="98" rx="12" fill="#304958"/><rect x="460" y="48" width="278" height="98" rx="12" fill="#304958"/>
+<path d="M241 146v21q0 13 13 13h332q13 0 13-13v-21M420 180v32m-5-7 5 7 5-7"/>
+<rect x="62" y="221" width="716" height="194" rx="14" fill="#2C4352"/>
+<path d="M249 328v38M420 328v38M591 328v38" opacity=".45"/>
+
+<path d="M420 415v20M248 451v-4q0-12 12-12h320q12 0 12 12v4"/>
+<rect x="112" y="451" width="272" height="66" rx="10" fill="#304958"/><rect x="456" y="451" width="272" height="66" rx="10" fill="#304958"/>
+</g>
+<g stroke="#D7E5EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(32 0)"><rect x="126" y="76" width="42" height="32" rx="4"/><path d="M126 85h42M133 80h1m5 0h1"/></g>
+<g transform="translate(40 0)"><rect x="486" y="69" width="23" height="43" rx="5"/><path d="M494 105h7"/></g>
+
+<ellipse cx="148" cy="477" rx="13" ry="5"/><path d="M135 477v17c0 7 26 7 26 0v-17m-26 8c0 7 26 7 26 0"/>
+<path d="M482 475h15l5 6h23v21h-43z"/>
+</g>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" fill="#F0F6FA">
+<text x="264" text-anchor="middle" y="88" font-size="24" font-weight="600">Web</text><text x="264" text-anchor="middle" y="115" font-size="14" fill="#B6CBD9">PHP · BFF</text>
+<text x="622" text-anchor="middle" y="88" font-size="24" font-weight="600">iOS</text><text x="622" text-anchor="middle" y="115" font-size="14" fill="#B6CBD9">SwiftUI</text>
+<text x="420" y="280" text-anchor="middle" font-size="27" font-weight="600">Irvkit API</text>
+<g text-anchor="middle" font-size="18" font-weight="500"><text x="164" y="352">Auth</text><text x="335" y="352">Users</text><text x="506" y="352">Social</text><text x="677" y="352">Modules +</text></g>
+
+<text x="184" y="492" font-size="21" font-weight="500">MySQL</text><text x="547" y="492" font-size="21" font-weight="500">File storage</text>
+</g></svg>

@@ -51,10 +51,10 @@ Workspace-only stale Xcode project directories are excluded if they have no
 `project.pbxproj`. Close old Xcode windows after a project rename and reopen the
 new project path before continuing development.
 
-## Review every exported configuration before publishing
+## Review key exported configurations before publishing
 
 The same export command now automatically lists and prints the exported
-configuration files after a successful export. It also generates:
+key configuration templates after a successful export. It also generates:
 
 - `CONFIG-REVIEW.html`: a local, searchable, collapsible view of all configuration
   text, escaped for safe display. Open this file in a browser.
@@ -63,10 +63,12 @@ configuration files after a successful export. It also generates:
 These two review artifacts are ignored by Git and are not needed by downloading
 users. The release still includes the real configuration templates themselves.
 The report reads only the exported source, never executes configuration PHP, and
-does not print the working project's `.env`. It includes `.env.example`, config
-folders, PHP/Swift AppConfig entry points, APIEndpoints, startup/installation
-settings, route registration files, Composer manifests and lockfiles, JSON/YAML/TOML/INI files, Git ignore
-rules, asset metadata, Xcode build settings, shared schemes and plist/xcconfig files.
+does not print the working project's `.env`. It displays only four key files: the API, website and admin `.env.example`
+templates, plus iOS `Config/Development.xcconfig`. These contain database connection
+settings, empty password/key fields and API addresses. Routes, PHP/Swift source,
+Xcode project metadata, asset JSON and dependency lockfiles are not printed.
+The safety checks still examine broader exported configuration files before any
+preview is displayed.
 Live private files in a reviewed source tree stop review rather than being shown.
 Non-placeholder secret values in `.env.example` also stop review without printing
 values. The existing source-secret/key checks remain in place.
@@ -100,10 +102,18 @@ The export does not copy the maintainer's current database rows or dump a live D
 The configuration viewer is integrated into the exporter, not a fifth script.
 Other legacy/module e2e scripts are test helpers rather than release entry points.
 
-## Why the configuration review lists many files
+## What the configuration review shows
 
-The review is an inventory, not a list of settings that every user must edit.
-It includes asset JSON, dependency lockfiles, routes, shared Xcode schemes, build
-settings and config templates. Normal installation is still `php scripts/install.php`
-followed by `bash scripts/dev.sh start`; most users never edit those technical files.
-A phone additionally needs a signing team and `restart --lan` before rebuilding.
+Only the four connection/credential templates are displayed. Inspect `DB_DSN`,
+`DB_USER`, `DB_PASS`, `JWT_SECRET`, `DEV_GATE_KEY` and the API URLs. In a clean
+export, password/key fields must be empty or explicit placeholders. Actual private
+`.env` files are excluded and must never be added to a public repository. The
+installer writes real values only on the downloading user's computer.
+
+The full file inventory remains in `EXPORT-MANIFEST.json`, without printing all
+source/configuration metadata into the terminal. Review does not execute PHP.
+
+Key settings are highlighted in red in the terminal and HTML review. Red means
+“check before use”, not a detected leak; blank secrets and placeholders are expected.
+Terminal colors follow TTY detection (`FORCE_COLOR=1` forces colors; `NO_COLOR` disables them).
+Redirected output stays plain by default. HTML highlighting is always available.

@@ -180,6 +180,8 @@ body.nk-body.ir-register :is(.nk-nav__list,.nk-drawer__list) a[href='/register']
 body.nk-body.ir-login :is(.nk-nav__list,.nk-drawer__list) a[href='/login'],
 body.nk-body.ir-social :is(.nk-nav__list,.nk-drawer__list) a[href='/social'],
 body.nk-body.ir-contact-page :is(.nk-nav__list,.nk-drawer__list) a[href='/contact'],
+body.nk-body.ir-download-page :is(.nk-nav__list,.nk-drawer__list) a[href='/download'],
+body.nk-body.ir-services-page :is(.nk-nav__list,.nk-drawer__list) a[href='/services'],
 body.nk-body:is(.ir-account,.ir-profile,.ir-password,.ir-delete) :is(.nk-nav__list,.nk-drawer__list) a[href='/me']{background:#252b32;color:#fff;box-shadow:none}
 body.nk-body.ir-page .nk-btn--primary,body.nk-body.ir-page .btn.primary{background:#496b8a;border-color:#496b8a;color:#fff}
 body.nk-body.ir-page .nk-btn--primary:hover,body.nk-body.ir-page .btn.primary:hover{background:#365572;border-color:#365572;color:#fff}
